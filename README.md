@@ -296,6 +296,23 @@ last_event = btg.TickerLastEventPolling(api_key='YOUR_API_KEY', data_type='top-o
 last_event.get()
 ```
 
+#### Ticker Last Stream - Top of Books
+
+Same interface as `TickerLastEventPolling`, streamed from the WebSocket MBP book feed instead of REST polling: keeps the top of book of every ticker of the segment (e.g. all options) in memory, split across several connections, and reconnects by itself.
+
+```python
+import btgsolutions_dataservices as btg
+last_event = btg.TickerLastEventStream(api_key='YOUR_API_KEY', data_subtype='options')
+last_event.get()     # DataFrame: sb, dt, bp, bq, op, oq, recv_ts
+last_event.status()  # connections, cache coverage, recent errors
+last_event.close()
+```
+
+- `data_subtype`: `'options'` (default), `'stocks'` or `'derivatives'`. `tickers=[...]` streams an explicit list instead of the whole segment.
+- `throttled=True` (default): at most one message per ticker per second, only when its top of book changed. `throttled=False`: every change.
+- The tickers are split into connections of 5,000 to 10,000 each (`min_tickers_per_conn` / `max_tickers_per_conn`); new series are picked up every 30 minutes (`universe_refresh_s`).
+- The constructor waits (up to `wait_ready_s`, default 60) until every connection has received its initial snapshot.
+
 
 ### Historical Data
 

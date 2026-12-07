@@ -3,3 +3,4 @@ from .hfn_websocket_client import HFNWebSocketClient
 from .market_data_feed import MarketDataFeed
 from .broker_analytics import BrokerAnalyticsWebSocketClient
 from .realtime_book_events import BookEventsState, RealtimeBookEvents
+from .ticker_last_event_stream import TickerLastEventStream
