@@ -386,7 +386,10 @@ class TickerLastEventStream:
             try:
                 conn.app = websocket.WebSocketApp(
                     self.url,
-                    header={"Sec-WebSocket-Protocol": self._token()},
+                    header={
+                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.54 Safari/537.36",
+                        "Sec-WebSocket-Protocol": self._token(),
+                    },
                     on_open=on_open,
                     on_message=on_message,
                     on_error=on_error,
